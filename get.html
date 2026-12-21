@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제이플네컷 · 사진 받기</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Pretendard;src:url(fonts/pretendard.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard,-apple-system,sans-serif;background:#fff;color:#111;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #f0f0f0}
+header b{font-size:18px;letter-spacing:-.3px}
+header small{color:#888;font-size:13px}
+main{max-width:560px;margin:0 auto;padding:22px 20px 40px}
+h1{font-size:26px;letter-spacing:-.8px;line-height:1.3;margin-bottom:6px}
+.sub{color:#666;font-size:15px;margin-bottom:20px}
+.tabs{display:flex;gap:6px;background:#f4f4f4;border-radius:999px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font:600 15px Pretendard,sans-serif;color:#666;white-space:nowrap}
+.tabs button.on{background:#111;color:#fff}
+.view{background:#f4f4f4;border-radius:16px;display:flex;justify-content:center;padding:14px;margin-bottom:16px}
+.view img,.view video{max-width:100%;max-height:62vh;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.12);display:block}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;border:0;font:600 17px Pretendard,sans-serif;background:#f0f0f0;color:#111;text-decoration:none}
+.btn.pri{background:#111;color:#fff}
+.btn[disabled]{opacity:.5}
+.tip{font-size:14px;color:#666;line-height:1.6;margin-top:16px;background:#fafafa;border-radius:14px;padding:14px 16px}
+.err{text-align:center;padding:60px 0;color:#666;line-height:1.7}
+footer{text-align:center;color:#999;font-size:12px;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header><b>J'PLE 4CUT</b><small>제이플네컷</small></header>
+<main id="m">
+  <h1>오늘의 네컷이 도착했어요</h1>
+  <p class="sub" id="sub">저장 버튼을 눌러 휴대폰에 간직하세요.</p>
+  <div class="tabs" id="tabs" hidden><button data-t="p" class="on">사진</button><button data-t="v">움직이는 영상</button></div>
+  <div class="view" id="view"></div>
+  <div class="btns">
+    <button class="btn pri" id="all">사진·영상 한 번에 저장</button>
+    <button class="btn" id="one">이 사진 저장</button>
+  </div>
+  <p class="tip" id="tip">저장 버튼을 누르면 공유 창이 열려요. <b>'이미지 저장'</b> 또는 <b>'동영상 저장'</b>을 고르면 사진 앱에 저장돼요.</p>
+</main>
+<footer>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양</footer>
+<script>
+{
+const BASE='https://litter.catbox.moe/';
+const H={'1h':'1시간','12h':'12시간','24h':'24시간','72h':'3일'};
+const q=new URLSearchParams(location.hash.slice(1));
+const ok=v=>v&&/^[A-Za-z0-9._-]+$/.test(v)?v:null;
+const P=ok(q.get('p')),V=ok(q.get('v'));
+const $=id=>document.getElementById(id);
+let tab='p';const cache={};
+if(!P&&!V){$('m').innerHTML='<p class="err">받을 사진을 찾지 못했어요.<br>QR을 다시 찍어 주세요.</p>'}
+else{
+  if(q.get('h'))$('sub').textContent=`${H[q.get('h')]||'24시간'} 뒤에 자동으로 지워져요. 지금 저장해 두세요.`;
+  if(P&&V)$('tabs').hidden=false;else $('all').hidden=true;
+  if(!P)tab='v';
+  const draw=()=>{document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+    $('view').innerHTML=tab==='p'?`<img alt="네컷 사진" src="${BASE+P}">`:`<video src="${BASE+V}" autoplay muted loop playsinline controls></video>`;
+    $('one').textContent=tab==='p'?'이 사진 저장':'이 영상 저장'};
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+  draw();
+  const get=async n=>{if(cache[n])return cache[n];const r=await fetch(BASE+n);if(!r.ok)throw new Error('gone');const b=await r.blob();
+    const ext=n.split('.').pop().toLowerCase(),type=b.type&&b.type!=='application/octet-stream'?b.type:(ext==='mp4'?'video/mp4':ext==='webm'?'video/webm':'image/jpeg');
+    return cache[n]=new File([b],'제이플네컷_'+n,{type})};
+  const save=async(names,btn)=>{const t=btn.textContent;btn.disabled=true;btn.textContent='준비 중…';
+    try{const files=names.every(n=>cache[n])?names.map(n=>cache[n]):await Promise.all(names.map(get));
+      if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')throw e}}
+      else for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}}
+    catch(e){alertBox(names)}
+    finally{btn.disabled=false;btn.textContent=t}};
+  const alertBox=names=>{$('tip').innerHTML='자동 저장이 안 되는 기기예요. 아래 링크를 눌러 연 뒤 <b>길게 눌러 저장</b>해 주세요.<br>'+names.map(n=>`<a href="${BASE+n}" target="_blank" rel="noopener">${/\.(mp4|webm)$/.test(n)?'영상 열기':'사진 열기'}</a>`).join(' · ')};
+  [P,V].filter(Boolean).forEach(n=>get(n).catch(()=>{}));
+  $('all').onclick=e=>save([P,V].filter(Boolean),e.currentTarget);
+  $('one').onclick=e=>save([tab==='p'?P:V],e.currentTarget);
+}
+}
+</script>
+</body>
+</html>

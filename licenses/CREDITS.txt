@@ -14,3 +14,13 @@
  Going Bananas, My Giant Bunny Friend, Spring Chicken, Bit Bit Loop, Backbeat, Connecting Rainbows, Modern Island Jam
 
 qrcode-generator 1.4.4 (Kazuhiko Arase) - MIT License - https://github.com/kazuhikoarase/qrcode-generator
+
+[v1.2 추가 폰트 — 모두 SIL Open Font License 1.1, 무료·상업적 사용 가능]
+SUIT (sun-typeface), Wanted Sans (Wanted Lab), LINE Seed Sans KR (LINE),
+나눔스퀘어·나눔스퀘어라운드·마루부리·나눔바른펜·나눔손글씨 바른히피/아기사랑/또박또박/시우귀여워 (NAVER),
+Neo둥근모 (Dalgona), 학교안심 몽글몽글·꼬꼬마,
+Cherry Bomb One, Titan One, Sniglet, Shadows Into Light, Patrick Hand, Kalam, Gochi Hand,
+Kaushan Script, Allura, Cinzel, Bodoni Moda, Coiny (Google Fonts)
+
+[네컷 스티커 stk2/]
+제이플네컷을 위해 새로 그린 스티커 84종. 제이플네컷 안에서 자유롭게 사용할 수 있어요.
