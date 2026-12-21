@@ -24,3 +24,7 @@ Kaushan Script, Allura, Cinzel, Bodoni Moda, Coiny (Google Fonts)
 
 [네컷 스티커 stk2/]
 제이플네컷을 위해 새로 그린 스티커 84종. 제이플네컷 안에서 자유롭게 사용할 수 있어요.
+
+[v1.3 추가]
+네컷 스티커 2차 69종 (총 153종) — 제이플네컷 자체 제작.
+AI 배경 지우기 — Google MediaPipe Tasks Vision 0.10.21 / Magic Touch 모델 (Apache License 2.0, licenses/MediaPipe-Apache2.txt)
