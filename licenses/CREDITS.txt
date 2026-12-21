@@ -12,3 +12,5 @@
 [배경음악] FreePD.com 음원 13곡, CC0 1.0 퍼블릭 도메인 (상업적 사용 가능, 출처 표기 필요 없음)
  Happy Whistling Ukulele, Ukulele Song, Funshine, City Sunshine, Pickled Pink, Fresh Focus,
  Going Bananas, My Giant Bunny Friend, Spring Chicken, Bit Bit Loop, Backbeat, Connecting Rainbows, Modern Island Jam
+
+qrcode-generator 1.4.4 (Kazuhiko Arase) - MIT License - https://github.com/kazuhikoarase/qrcode-generator
