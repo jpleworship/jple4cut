@@ -1,0 +1,14 @@
+제이플네컷에 들어간 무료 자료 (모두 상업적 사용 가능)
+
+[글꼴] SIL Open Font License 1.1 (OFL.txt)
+ - Google Fonts에서 배포하는 한글 36종·영문 40종 (검은고딕, 도현, 주아, 개구, 고운돋움, 고운바탕, 나눔고딕, 나눔명조, 나눔손글씨 펜·붓, 본고딕, 본명조 외)
+ - Pretendard (길형진, OFL 1.1)
+ - Galmuri (Lee Minseo, OFL 1.1, Galmuri-OFL.txt)
+ 글꼴 파일 자체를 따로 판매하는 것만 금지됩니다. 프로그램에 넣어 쓰고 결과물(사진)을 쓰는 것은 자유입니다.
+
+[3D 스티커] Microsoft Fluent Emoji, MIT License (FluentEmoji-MIT.txt)
+[라인 아이콘] Tabler Icons, MIT License (TablerIcons-MIT.txt)
+
+[배경음악] FreePD.com 음원 13곡, CC0 1.0 퍼블릭 도메인 (상업적 사용 가능, 출처 표기 필요 없음)
+ Happy Whistling Ukulele, Ukulele Song, Funshine, City Sunshine, Pickled Pink, Fresh Focus,
+ Going Bananas, My Giant Bunny Friend, Spring Chicken, Bit Bit Loop, Backbeat, Connecting Rainbows, Modern Island Jam
