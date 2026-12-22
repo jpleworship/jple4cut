@@ -28,3 +28,7 @@ Kaushan Script, Allura, Cinzel, Bodoni Moda, Coiny (Google Fonts)
 [v1.3 추가]
 네컷 스티커 2차 69종 (총 153종) — 제이플네컷 자체 제작.
 AI 배경 지우기 — Google MediaPipe Tasks Vision 0.10.21 / Magic Touch 모델 (Apache License 2.0, licenses/MediaPipe-Apache2.txt)
+
+[v1.4 배경음악 — FreePD (CC0 퍼블릭 도메인), freepd.com 미러 a.ocv.me]
+My Giant Bunny Friend, Wakka Wakka, Busybody, Managing Mischief, Going Bananas, Spring Chicken — Bryan Teoh
+Llama in Pajama, Silly Boy, Fancy Family — Rafael Krux
