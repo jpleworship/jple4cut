@@ -48,13 +48,15 @@ footer{text-align:center;color:#999;font-size:12px;padding:10px 0 30px}
 <script>
 {
 const BASE='https://litter.catbox.moe/';
-const H={'1h':'1시간','12h':'12시간','24h':'24시간','72h':'3일'};
+const H={'1h':'1시간','3h':'3시간','12h':'12시간','24h':'24시간','72h':'3일'};
 const q=new URLSearchParams(location.hash.slice(1));
 const ok=v=>v&&/^[A-Za-z0-9._-]+$/.test(v)?v:null;
 const P=ok(q.get('p')),V=ok(q.get('v'));
+const EXP=+q.get('e')||0;
 const $=id=>document.getElementById(id);
 let tab='p';const cache={};
-if(!P&&!V){$('m').innerHTML='<p class="err">받을 사진을 찾지 못했어요.<br>QR을 다시 찍어 주세요.</p>'}
+if(EXP&&Date.now()>EXP){$('m').innerHTML='<p class="err">보관 시간이 지나 사진이 지워졌어요.<br>다음에는 받은 뒤 바로 저장해 주세요.</p>'}
+else if(!P&&!V){$('m').innerHTML='<p class="err">받을 사진을 찾지 못했어요.<br>QR을 다시 찍어 주세요.</p>'}
 else{
   if(q.get('h'))$('sub').textContent=`${H[q.get('h')]||'24시간'} 뒤에 자동으로 지워져요. 지금 저장해 두세요.`;
   if(P&&V)$('tabs').hidden=false;else $('all').hidden=true;

@@ -34,3 +34,4 @@ My Giant Bunny Friend, And Just Like That, Alls Fair In Love — Bryan Teoh
 Happy Whistling Ukulele, Barnville — Rafael Krux
 Bleu — Komiku · Vintage Party, Natural Vibes, Jungle Mission — FreePD
 얼굴 보정 — Google MediaPipe Face Landmarker 모델 (Apache License 2.0)
+리모컨 연결 — MQTT.js (MIT License), 공개 연결 서버 EMQX·HiveMQ

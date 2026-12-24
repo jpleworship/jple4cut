@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>제이플네컷 리모컨</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Pretendard;src:url(fonts/pretendard.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:dark;--bg:#0f0f10;--card:#1b1b1d;--line:#2a2a2d;--sub:#9a9aa2;--acc:#ffd23f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Pretendard,-apple-system,sans-serif;background:var(--bg);color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px}
+header b{font-size:17px;letter-spacing:-.3px}
+.dot{width:9px;height:9px;border-radius:50%;background:#666;flex:none}.dot.ok{background:#22c55e}.dot.wait{background:#f59e0b}
+#st{margin-left:auto;font-size:12px;color:var(--sub);text-align:right}
+main{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:4px 16px 16px;max-width:520px;width:100%;margin:0 auto}
+.pv{position:relative;background:#000;border-radius:18px;overflow:hidden;flex:1 1 auto;min-height:180px;max-height:46vh;display:flex;align-items:center;justify-content:center}
+.pv img{max-width:100%;max-height:100%;display:block}
+.pv .msg{color:var(--sub);font-size:14px;text-align:center;line-height:1.6;padding:20px}
+.pv .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.pv .pose{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.line{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:14px}
+.line b{color:#fff;font-size:16px}
+.shoot{height:84px;border-radius:24px;background:var(--acc);color:#111;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s}
+.shoot:active{transform:scale(.97)}
+.shoot[disabled]{background:#333;color:#888}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:var(--card);border-radius:18px;padding:12px}
+.tbtn{background:var(--card);border-radius:16px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600}
+.tbtn i{font-style:normal;font-size:20px}
+.tbtn[disabled]{opacity:.35}
+.timer{display:flex;align-items:center;gap:8px}
+.timer button{width:48px;height:48px;border-radius:50%;background:#2a2a2d;font-size:24px;font-weight:700}
+.timer b{flex:1;text-align:center;font-size:22px}
+.seg{display:flex;gap:6px}.seg button{flex:1;height:40px;border-radius:12px;background:#2a2a2d;font-weight:700;font-size:14px}.seg button.on{background:#fff;color:#111}
+.ttl{font-size:12px;color:var(--sub);font-weight:700;margin-bottom:8px}
+.frames{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.frames::-webkit-scrollbar{display:none}
+.frames button{flex:none;background:#2a2a2d;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.vol{display:flex;align-items:center;gap:10px}.vol input{flex:1;accent-color:#fff}
+.vol button{width:44px;height:44px;border-radius:50%;background:#2a2a2d;font-size:18px}
+.vol button.on{background:#fff;color:#111}
+.err{max-width:420px;margin:60px auto;padding:20px;text-align:center;color:var(--sub);line-height:1.7}
+footer{text-align:center;color:#555;font-size:11px;padding:6px 0 10px}
+</style>
+</head>
+<body>
+<header><span class="dot" id="dot"></span><b>J'PLE 4CUT 리모컨</b><span id="st">연결 중…</span></header>
+<main id="m">
+  <div class="pv" id="pv"><p class="msg" id="pvMsg">아이패드를 기다리는 중이에요…</p></div>
+  <div class="line"><span id="scr">-</span><b id="cnt"></b></div>
+  <button class="shoot" id="shoot" disabled>📸 촬영 시작</button>
+  <div class="card"><div class="ttl">카운트다운</div><div class="timer"><button id="cdm">−</button><b id="cd">5초</b><button id="cdp">+</button></div></div>
+  <div class="row">
+    <button class="tbtn" id="flip"><i>🔄</i>카메라 전환</button>
+    <button class="tbtn" id="pose"><i>💡</i>포즈 바꾸기</button>
+    <button class="tbtn" id="home"><i>🏠</i>처음으로</button>
+  </div>
+  <div class="card"><div class="ttl">인원 (포즈 추천)</div><div class="seg" id="ppl"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명+</button></div></div>
+  <div class="card" id="fcard"><div class="ttl">프레임 골라서 바로 촬영</div><div class="frames" id="frames"></div></div>
+  <button class="tbtn" id="qr" style="display:none"><i>▦</i>QR 띄우기</button>
+  <div class="card"><div class="ttl">배경음악</div><div class="vol"><button id="bgm">♪</button><input type="range" id="vol" min="0" max="1" step="0.05"></div></div>
+</main>
+<footer>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양</footer>
+<script src="mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const K=(new URLSearchParams(location.hash.slice(1)).get('k')||'').replace(/[^A-Za-z0-9]/g,'');
+const qsB=new URLSearchParams(location.search).get('broker');
+const BROKERS=qsB?qsB.split(','):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const me='r'+Math.random().toString(36).slice(2,9);
+let S=null,lastSt=0,lastPv=0;
+if(!K||!window.mqtt){$('m').innerHTML='<p class="err">'+(!K?'리모컨 코드가 없어요.<br>아이패드 운영자 모드 → 리모컨에서 QR을 다시 찍어 주세요.':'연결 도구를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요.')+'</p>';}
+else{
+ const base='jple4cut/v1/'+K;
+ const cl=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'jple4cut_rm_'+Math.random().toString(36).slice(2,10),clean:true,reconnectPeriod:3000,connectTimeout:8000,keepalive:30});
+  c.on('connect',()=>{c.subscribe([base+'/state',base+'/prev']);send({t:'hello'});ui()});c.on('close',ui);c.on('error',()=>{});
+  c.on('message',(tp,pl)=>{let m;try{m=JSON.parse(pl.toString())}catch(e){return}
+   if(tp.endsWith('/state')){if(!S||m.t>=S.t){S=m;lastSt=Date.now();render()}}
+   else if(tp.endsWith('/prev')){lastPv=Date.now();const pv=$('pv');let im=pv.querySelector('img');if(!im){pv.innerHTML='<img alt=""><div class="cnt" id="pc"></div><div class="pose" id="pp" style="display:none"></div>';im=pv.querySelector('img')}im.src=m.i;$('pc').textContent=m.c||'';if(S&&S.pose){$('pp').style.display='';$('pp').textContent=S.pose}}});
+  return c});
+ function send(o){o.mid=me+Date.now().toString(36)+Math.random().toString(36).slice(2,5);o.from=me;const s=JSON.stringify(o);cl.forEach(c=>{if(c.connected)c.publish(base+'/cmd',s)})}
+ setInterval(()=>{send({t:'hello'});ui()},3000);
+ function online(){return S&&Date.now()-lastSt<12000}
+ function ui(){const conn=cl.some(c=>c.connected),ok=online();$('dot').className='dot '+(ok?'ok':conn?'wait':'');$('st').textContent=ok?'아이패드 연결됨':conn?'아이패드를 기다리는 중':'서버에 연결 중…';if(!ok&&lastPv&&Date.now()-lastPv>4000){$('pv').innerHTML='<p class="msg">'+(conn?'아이패드 화면 신호를 기다리는 중이에요.<br>아이패드에서 리모컨이 켜져 있는지 확인해 주세요.':'인터넷 연결을 확인해 주세요.')+'</p>';lastPv=0}}
+ const SCR={home:'첫 화면',pick:'프레임 고르는 중',shoot:'촬영 화면',finish:'완성 화면',admin:'운영자 모드',editor:'프레임 편집 중'};
+ function render(){if(!S)return;$('scr').textContent=SCR[S.scr]||S.scr;
+  $('cnt').textContent=S.scr==='shoot'?(S.retake!=null?`${S.retake+1}번 다시 찍기`:`${S.n}/${S.total}장`):(S.frame&&S.scr==='finish'?S.frame:'');
+  const canShoot=S.scr==='shoot'&&S.live&&!S.busy;$('shoot').disabled=!canShoot;$('shoot').textContent=S.busy?'촬영 중…':S.scr==='shoot'?'📸 촬영 시작':'📸 촬영 화면에서 쓸 수 있어요';
+  $('cd').textContent=S.cd+'초';['cdm','cdp'].forEach(i=>$(i).disabled=S.busy);
+  $('flip').disabled=!(S.scr==='shoot'&&S.flip&&!S.busy);$('pose').disabled=S.scr!=='shoot';
+  document.querySelectorAll('#ppl button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.people));
+  $('fcard').style.display=['home','pick','finish'].includes(S.scr)?'':'none';
+  const fr=$('frames');const sig=S.frames.map(f=>f.id).join(',');if(fr.dataset.sig!==sig){fr.dataset.sig=sig;fr.innerHTML=S.frames.map(f=>`<button data-id="${f.id.replace(/"/g,'')}"></button>`).join('');[...fr.children].forEach((b,i)=>{b.textContent=S.frames[i].name;b.onclick=()=>send({t:'pick',id:S.frames[i].id})})}
+  $('qr').style.display=S.scr==='finish'&&S.qr?'':'none';
+  $('bgm').classList.toggle('on',S.bgm);if(document.activeElement!==$('vol'))$('vol').value=S.vol;
+  if(S.scr!=='shoot'&&!lastPv){$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
+  if(S.scr!=='shoot'&&lastPv){lastPv=0;$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
+  ui()}
+ $('shoot').onclick=()=>{send({t:'shoot'});if(navigator.vibrate)navigator.vibrate(30)};
+ $('cdm').onclick=()=>send({t:'cdstep',v:-1});$('cdp').onclick=()=>send({t:'cdstep',v:1});
+ $('flip').onclick=()=>send({t:'flip'});$('pose').onclick=()=>send({t:'pose'});$('home').onclick=()=>send({t:'home'});$('qr').onclick=()=>send({t:'qr'});
+ document.querySelectorAll('#ppl button').forEach(b=>b.onclick=()=>send({t:'people',v:+b.dataset.v}));
+ $('bgm').onclick=()=>send({t:'bgm',on:!(S&&S.bgm)});
+ let vt;$('vol').oninput=e=>{clearTimeout(vt);vt=setTimeout(()=>send({t:'vol',v:+e.target.value}),120)};
+ ui();
+}
+}
+</script>
+</body>
+</html>
