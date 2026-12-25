@@ -10,64 +10,66 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
 @font-face{font-family:Pretendard;src:url(fonts/pretendard.woff2) format("woff2");font-weight:100 900}
-:root{color-scheme:dark;--bg:#0f0f10;--card:#1b1b1d;--line:#2a2a2d;--sub:#9a9aa2;--acc:#ffd23f}
+:root{color-scheme:dark;--bg:#0f0f10;--card:#1b1b1d;--line:#2a2a2d;--sub:#9a9aa2;--acc:#ffd23f;--k:#2a2a2d}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:Pretendard,-apple-system,sans-serif;background:var(--bg);color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:Pretendard,-apple-system,sans-serif;background:var(--bg);color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-header{display:flex;align-items:center;gap:10px;padding:12px 16px}
-header b{font-size:17px;letter-spacing:-.3px}
+header{display:flex;align-items:center;gap:8px;padding:8px 14px;flex:none}
+header b{font-size:15px;letter-spacing:-.3px}
 .dot{width:9px;height:9px;border-radius:50%;background:#666;flex:none}.dot.ok{background:#22c55e}.dot.wait{background:#f59e0b}
 #st{margin-left:auto;font-size:12px;color:var(--sub);text-align:right}
-main{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:4px 16px 16px;max-width:520px;width:100%;margin:0 auto}
-.pv{position:relative;background:#000;border-radius:18px;overflow:hidden;flex:1 1 auto;min-height:180px;max-height:46vh;display:flex;align-items:center;justify-content:center}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 12px 10px;max-width:520px;width:100%;margin:0 auto}
+.pv{position:relative;background:#000;border-radius:16px;overflow:hidden;flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center}
 .pv img{max-width:100%;max-height:100%;display:block}
-.pv .msg{color:var(--sub);font-size:14px;text-align:center;line-height:1.6;padding:20px}
-.pv .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
-.pv .pose{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;white-space:nowrap}
-.line{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:14px}
-.line b{color:#fff;font-size:16px}
+.pv .msg{color:var(--sub);font-size:14px;text-align:center;line-height:1.6;padding:16px}
+.pv .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(22vh,96px);font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.pv .pose{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;font-size:12px;color:#ddd;display:flex;gap:6px}.tag b{color:#fff}
 .shoot.pz{background:#fff;color:#111;box-shadow:inset 0 0 0 3px var(--acc)}
-.shoot{height:84px;border-radius:24px;background:var(--acc);color:#111;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s}
+.shoot{flex:none;height:min(9.5vh,72px);min-height:54px;border-radius:20px;background:var(--acc);color:#111;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s}
 .shoot:active{transform:scale(.97)}
 .shoot[disabled]{background:#333;color:#888}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.card{background:var(--card);border-radius:18px;padding:12px}
-.tbtn{background:var(--card);border-radius:16px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600}
-.tbtn i{font-style:normal;font-size:20px}
-.tbtn[disabled]{opacity:.35}
-.timer{display:flex;align-items:center;gap:8px}
-.timer button{width:48px;height:48px;border-radius:50%;background:#2a2a2d;font-size:24px;font-weight:700}
-.timer b{flex:1;text-align:center;font-size:22px}
-.seg{display:flex;gap:6px}.seg button{flex:1;height:40px;border-radius:12px;background:#2a2a2d;font-weight:700;font-size:14px}.seg button.on{background:#fff;color:#111}
-.ttl{font-size:12px;color:var(--sub);font-weight:700;margin-bottom:8px}
-.frames{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.frames::-webkit-scrollbar{display:none}
-.frames button{flex:none;background:#2a2a2d;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;white-space:nowrap}
-.vol{display:flex;align-items:center;gap:10px}.vol input{flex:1;accent-color:#fff}
-.vol button{width:44px;height:44px;border-radius:50%;background:#2a2a2d;font-size:18px}
+.pickbox{flex:none;background:var(--card);border-radius:16px;padding:8px 10px}
+.ttl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.frames{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.frames::-webkit-scrollbar{display:none}
+.frames button{flex:none;background:var(--k);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.frames button.qr{background:#fff;color:#111}
+.ctl{flex:none;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:6px}
+.timer{background:var(--card);border-radius:14px;display:flex;align-items:center;padding:0 4px;height:52px}
+.timer button{width:40px;height:40px;border-radius:50%;background:var(--k);font-size:22px;font-weight:700;flex:none}
+.timer b{flex:1;text-align:center;font-size:18px}
+.tbtn{background:var(--card);border-radius:14px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:600;color:#ddd}
+.tbtn i{font-style:normal;font-size:18px;line-height:1.1}
+[disabled]{opacity:.35}
+.shoot[disabled]{opacity:1}
+.ctl2{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg{background:var(--card);border-radius:14px;display:flex;gap:4px;padding:5px;height:48px}.seg button{flex:1;border-radius:10px;font-weight:700;font-size:13px;color:#bbb}.seg button.on{background:#fff;color:#111}
+.vol{background:var(--card);border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 10px 0 5px;height:48px}.vol input{flex:1;min-width:0;accent-color:#fff}
+.vol button{width:38px;height:38px;border-radius:10px;background:var(--k);font-size:16px;flex:none}
 .vol button.on{background:#fff;color:#111}
 .err{max-width:420px;margin:60px auto;padding:20px;text-align:center;color:var(--sub);line-height:1.7}
-footer{text-align:center;color:#555;font-size:11px;padding:6px 0 10px}
+@media (max-height:620px){.ctl2 .seg,.vol{height:42px}.timer,.tbtn{height:46px}header{padding:6px 14px}}
 </style>
 </head>
 <body>
 <header><span class="dot" id="dot"></span><b>J'PLE 4CUT 리모컨</b><span id="st">연결 중…</span></header>
 <main id="m">
-  <div class="pv" id="pv"><p class="msg" id="pvMsg">아이패드를 기다리는 중이에요…</p></div>
-  <div class="line"><span id="scr">-</span><b id="cnt"></b></div>
+  <div class="pv" id="pvw"><div class="tag"><span id="scr">-</span><b id="cnt"></b></div><div class="pv" id="pv" style="position:absolute;inset:0;border-radius:0"><p class="msg" id="pvMsg">아이패드를 기다리는 중이에요…</p></div></div>
   <button class="shoot" id="shoot" disabled>📸 촬영 시작</button>
-  <div class="card"><div class="ttl">카운트다운</div><div class="timer"><button id="cdm">−</button><b id="cd">5초</b><button id="cdp">+</button></div></div>
-  <div class="row">
-    <button class="tbtn" id="flip"><i>🔄</i>카메라 전환</button>
-    <button class="tbtn" id="pose"><i>💡</i>포즈 바꾸기</button>
+  <div class="pickbox" id="fcard" style="display:none"><div class="ttl">프레임 골라서 바로 촬영</div><div class="frames" id="frames"></div></div>
+  <div class="ctl">
+    <div class="timer"><button id="cdm" aria-label="줄이기">−</button><b id="cd">5초</b><button id="cdp" aria-label="늘리기">+</button></div>
+    <button class="tbtn" id="flip"><i>🔄</i>카메라</button>
+    <button class="tbtn" id="pose"><i>💡</i>포즈</button>
     <button class="tbtn" id="home"><i>🏠</i>처음으로</button>
   </div>
-  <div class="card"><div class="ttl">인원 (포즈 추천)</div><div class="seg" id="ppl"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명+</button></div></div>
-  <div class="card" id="fcard"><div class="ttl">프레임 골라서 바로 촬영</div><div class="frames" id="frames"></div></div>
-  <button class="tbtn" id="qr" style="display:none"><i>▦</i>QR 띄우기</button>
-  <div class="card"><div class="ttl">배경음악</div><div class="vol"><button id="bgm">♪</button><input type="range" id="vol" min="0" max="1" step="0.05"></div></div>
+  <div class="ctl2">
+    <div class="seg" id="ppl"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명+</button></div>
+    <div class="vol"><button id="bgm" aria-label="배경음악">♪</button><input type="range" id="vol" min="0" max="1" step="0.05" aria-label="음량"></div>
+  </div>
+  <button id="qr" style="display:none"></button>
 </main>
-<footer>경기북부 지역을 섬기며 예배를 세우는 제이플워십 · 제작 주찬양</footer>
 <script src="mqtt.min.js"></script>
 <script>
 {
@@ -97,9 +99,9 @@ else{
   $('cd').textContent=S.cd+'초';['cdm','cdp'].forEach(i=>$(i).disabled=S.busy);
   $('flip').disabled=!(S.scr==='shoot'&&S.flip&&!S.busy);$('pose').disabled=S.scr!=='shoot';
   document.querySelectorAll('#ppl button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.people));
-  $('fcard').style.display=['home','pick','finish'].includes(S.scr)?'':'none';
-  const fr=$('frames');const sig=S.frames.map(f=>f.id).join(',');if(fr.dataset.sig!==sig){fr.dataset.sig=sig;fr.innerHTML=S.frames.map(f=>`<button data-id="${f.id.replace(/"/g,'')}"></button>`).join('');[...fr.children].forEach((b,i)=>{b.textContent=S.frames[i].name;b.onclick=()=>send({t:'pick',id:S.frames[i].id})})}
-  $('qr').style.display=S.scr==='finish'&&S.qr?'':'none';
+  const showF=['home','pick','finish'].includes(S.scr);$('fcard').style.display=showF?'':'none';$('shoot').style.display=showF?'none':'';
+  const fr=$('frames');const sig=S.frames.map(f=>f.id).join(',')+'|'+(S.scr==='finish'&&S.qr?1:0);if(fr.dataset.sig!==sig){fr.dataset.sig=sig;fr.innerHTML=S.frames.map(f=>`<button data-id="${f.id.replace(/"/g,'')}"></button>`).join('');[...fr.children].forEach((b,i)=>{b.textContent=S.frames[i].name;b.onclick=()=>send({t:'pick',id:S.frames[i].id})});if(S.scr==='finish'&&S.qr){const q=document.createElement('button');q.className='qr';q.textContent='▦ QR 띄우기';q.onclick=()=>send({t:'qr'});fr.prepend(q)}}
+  
   $('bgm').classList.toggle('on',S.bgm);if(document.activeElement!==$('vol'))$('vol').value=S.vol;
   if(S.scr!=='shoot'&&!lastPv){$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
   if(S.scr!=='shoot'&&lastPv){lastPv=0;$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
