@@ -21,7 +21,7 @@ header b{font-size:15px;letter-spacing:-.3px}
 #st{margin-left:auto;font-size:12px;color:var(--sub);text-align:right}
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 12px 10px;max-width:520px;width:100%;margin:0 auto}
 .pv{position:relative;background:#000;border-radius:16px;overflow:hidden;flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center}
-.pv img{max-width:100%;max-height:100%;display:block}
+.pv img{width:100%;height:100%;object-fit:contain;display:block}
 .pv .msg{color:var(--sub);font-size:14px;text-align:center;line-height:1.6;padding:16px}
 .pv .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(22vh,96px);font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
 .pv .pose{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -35,7 +35,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 12
 .frames{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.frames::-webkit-scrollbar{display:none}
 .frames button{flex:none;background:var(--k);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;white-space:nowrap}
 .frames button.qr{background:#fff;color:#111}
-.ctl{flex:none;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:6px}
+.ctl{flex:none;display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
 .timer{background:var(--card);border-radius:14px;display:flex;align-items:center;padding:0 4px;height:52px}
 .timer button{width:40px;height:40px;border-radius:50%;background:var(--k);font-size:22px;font-weight:700;flex:none}
 .timer b{flex:1;text-align:center;font-size:18px}
@@ -61,12 +61,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 12
   <div class="ctl">
     <div class="timer"><button id="cdm" aria-label="줄이기">−</button><b id="cd">5초</b><button id="cdp" aria-label="늘리기">+</button></div>
     <button class="tbtn" id="flip"><i>🔄</i>카메라</button>
-    <button class="tbtn" id="pose"><i>💡</i>포즈</button>
     <button class="tbtn" id="home"><i>🏠</i>처음으로</button>
-  </div>
-  <div class="ctl2">
-    <div class="seg" id="ppl"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명+</button></div>
-    <div class="vol"><button id="bgm" aria-label="배경음악">♪</button><input type="range" id="vol" min="0" max="1" step="0.05" aria-label="음량"></div>
   </div>
   <button id="qr" style="display:none"></button>
 </main>
@@ -97,21 +92,19 @@ else{
   $('cnt').textContent=S.scr==='shoot'?(S.retake!=null?`${S.retake+1}번 다시 찍기`:`${S.n}/${S.total}장`):(S.frame&&S.scr==='finish'?S.frame:'');
   $('shoot').disabled=!(S.scr==='shoot'&&S.live);$('shoot').textContent=S.busy?(S.paused?'▶ 다시 시작':'⏸ 일시정지'):S.scr==='shoot'?'📸 촬영 시작':'📸 촬영 화면에서 쓸 수 있어요';$('shoot').classList.toggle('pz',!!S.busy);
   $('cd').textContent=S.cd+'초';['cdm','cdp'].forEach(i=>$(i).disabled=S.busy);
-  $('flip').disabled=!(S.scr==='shoot'&&S.flip&&!S.busy);$('pose').disabled=S.scr!=='shoot';
-  document.querySelectorAll('#ppl button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.people));
+  $('flip').disabled=!(S.scr==='shoot'&&S.flip&&!S.busy);
+  
   const showF=['home','pick','finish'].includes(S.scr);$('fcard').style.display=showF?'':'none';$('shoot').style.display=showF?'none':'';
   const fr=$('frames');const sig=S.frames.map(f=>f.id).join(',')+'|'+(S.scr==='finish'&&S.qr?1:0);if(fr.dataset.sig!==sig){fr.dataset.sig=sig;fr.innerHTML=S.frames.map(f=>`<button data-id="${f.id.replace(/"/g,'')}"></button>`).join('');[...fr.children].forEach((b,i)=>{b.textContent=S.frames[i].name;b.onclick=()=>send({t:'pick',id:S.frames[i].id})});if(S.scr==='finish'&&S.qr){const q=document.createElement('button');q.className='qr';q.textContent='▦ QR 띄우기';q.onclick=()=>send({t:'qr'});fr.prepend(q)}}
   
-  $('bgm').classList.toggle('on',S.bgm);if(document.activeElement!==$('vol'))$('vol').value=S.vol;
+  
   if(S.scr!=='shoot'&&!lastPv){$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
   if(S.scr!=='shoot'&&lastPv){lastPv=0;$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
   ui()}
  $('shoot').onclick=()=>{send({t:S&&S.busy?'pause':'shoot'});if(navigator.vibrate)navigator.vibrate(30)};
  $('cdm').onclick=()=>send({t:'cdstep',v:-1});$('cdp').onclick=()=>send({t:'cdstep',v:1});
- $('flip').onclick=()=>send({t:'flip'});$('pose').onclick=()=>send({t:'pose'});$('home').onclick=()=>send({t:'home'});$('qr').onclick=()=>send({t:'qr'});
- document.querySelectorAll('#ppl button').forEach(b=>b.onclick=()=>send({t:'people',v:+b.dataset.v}));
- $('bgm').onclick=()=>send({t:'bgm',on:!(S&&S.bgm)});
- let vt;$('vol').oninput=e=>{clearTimeout(vt);vt=setTimeout(()=>send({t:'vol',v:+e.target.value}),120)};
+ $('flip').onclick=()=>send({t:'flip'});$('home').onclick=()=>send({t:'home'});$('qr').onclick=()=>send({t:'qr'});
+ 
  ui();
 }
 }
