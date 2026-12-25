@@ -35,3 +35,9 @@ Happy Whistling Ukulele, Barnville — Rafael Krux
 Bleu — Komiku · Vintage Party, Natural Vibes, Jungle Mission — FreePD
 얼굴 보정 — Google MediaPipe Face Landmarker 모델 (Apache License 2.0)
 리모컨 연결 — MQTT.js (MIT License), 공개 연결 서버 EMQX·HiveMQ
+
+[v2.0 배경음악 — FreePD (CC0 퍼블릭 도메인)]
+My Giant Bunny Friend, Wakka Wakka, Going Bananas — Bryan Teoh
+Llama in Pajama, Fancy Family, Silly Boy — Rafael Krux
+Cumbish — Kevin MacLeod
+(이전 버전의 다른 곡들은 v2.0에서 빠졌어요)
