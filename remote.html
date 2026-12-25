@@ -19,92 +19,112 @@ header{display:flex;align-items:center;gap:8px;padding:8px 14px;flex:none}
 header b{font-size:15px;letter-spacing:-.3px}
 .dot{width:9px;height:9px;border-radius:50%;background:#666;flex:none}.dot.ok{background:#22c55e}.dot.wait{background:#f59e0b}
 #st{margin-left:auto;font-size:12px;color:var(--sub);text-align:right}
+.steps{display:flex;gap:4px;padding:0 12px 8px;flex:none;max-width:520px;width:100%;margin:0 auto}
+.steps span{flex:1;text-align:center;font-size:11px;font-weight:700;color:#666;padding:6px 0;border-radius:999px;background:#18181a}
+.steps span.on{background:#fff;color:#111}.steps span.done{color:#bbb}
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 12px 10px;max-width:520px;width:100%;margin:0 auto}
-.pv{position:relative;background:#000;border-radius:16px;overflow:hidden;flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center}
-.pv img{width:100%;height:100%;object-fit:contain;display:block}
-.pv .msg{color:var(--sub);font-size:14px;text-align:center;line-height:1.6;padding:16px}
-.pv .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(22vh,96px);font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
-.pv .pose{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-.tag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;font-size:12px;color:#ddd;display:flex;gap:6px}.tag b{color:#fff}
-.shoot.pz{background:#fff;color:#111;box-shadow:inset 0 0 0 3px var(--acc)}
-.shoot{flex:none;height:min(9.5vh,72px);min-height:54px;border-radius:20px;background:var(--acc);color:#111;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s}
-.shoot:active{transform:scale(.97)}
-.shoot[disabled]{background:#333;color:#888}
-.pickbox{flex:none;background:var(--card);border-radius:16px;padding:8px 10px}
-.ttl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:6px}
-.frames{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.frames::-webkit-scrollbar{display:none}
-.frames button{flex:none;background:var(--k);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;white-space:nowrap}
-.frames button.qr{background:#fff;color:#111}
-.ctl{flex:none;display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
-.timer{background:var(--card);border-radius:14px;display:flex;align-items:center;padding:0 4px;height:52px}
+.stage{position:relative;background:#000;border-radius:18px;overflow:hidden;flex:1 1 0;min-height:120px;display:flex;align-items:center;justify-content:center}
+.stage>img{max-width:100%;max-height:100%;display:block}
+.msg{color:var(--sub);font-size:14px;text-align:center;line-height:1.6;padding:16px}
+.msg b{display:block;color:#fff;font-size:20px;margin-bottom:4px}
+.cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(22vh,110px);font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
+.pose{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;font-size:12px;color:#ddd}
+.pz-ov{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
+.grid{position:absolute;inset:0;overflow-y:auto;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start;-webkit-overflow-scrolling:touch}
+.grid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px;border-radius:12px;background:#17171a}
+.grid button:active{background:#2a2a2e}
+.grid .th{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center}
+.grid .th img{max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.grid .th i{width:70%;height:90%;border-radius:4px;background:#2a2a2e}
+.grid span{font-size:11.5px;font-weight:600;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.res{position:absolute;inset:0;display:flex;flex-direction:column}
+.res .ri{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
+.res .ri img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.6)}
+.res .ps{flex:none;display:flex;gap:6px;padding:6px 8px 8px;overflow-x:auto;scrollbar-width:none}.res .ps::-webkit-scrollbar{display:none}
+.res .ps button{position:relative;flex:none;width:58px;height:44px;border-radius:8px;background:#222 center/cover;border:2px solid transparent;opacity:.55}
+.res .ps button.on{border-color:var(--acc);opacity:1}
+.res .ps button i{position:absolute;top:-1px;left:-1px;background:var(--acc);color:#111;font-style:normal;font-size:11px;font-weight:800;width:18px;height:18px;border-radius:0 0 8px 0;display:flex;align-items:center;justify-content:center}
+.res .hint{font-size:11px;color:var(--sub);text-align:center;padding-bottom:4px}
+.main{flex:none;height:min(9.5vh,72px);min-height:56px;border-radius:20px;background:var(--acc);color:#111;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s}
+.main:active{transform:scale(.97)}
+.main[disabled]{background:#333;color:#888}
+.main.pz{background:#fff;color:#111;box-shadow:inset 0 0 0 3px var(--acc)}
+.ctl{flex:none;display:flex;gap:6px}
+.ctl>*{flex:1}
+.timer{background:var(--card);border-radius:14px;display:flex;align-items:center;padding:0 4px;height:50px;flex:1.8}
 .timer button{width:40px;height:40px;border-radius:50%;background:var(--k);font-size:22px;font-weight:700;flex:none}
 .timer b{flex:1;text-align:center;font-size:18px}
-.tbtn{background:var(--card);border-radius:14px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:600;color:#ddd}
-.tbtn i{font-style:normal;font-size:18px;line-height:1.1}
+.tbtn{background:var(--card);border-radius:14px;height:50px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:#ddd}
 [disabled]{opacity:.35}
-.shoot[disabled]{opacity:1}
-.ctl2{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.seg{background:var(--card);border-radius:14px;display:flex;gap:4px;padding:5px;height:48px}.seg button{flex:1;border-radius:10px;font-weight:700;font-size:13px;color:#bbb}.seg button.on{background:#fff;color:#111}
-.vol{background:var(--card);border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 10px 0 5px;height:48px}.vol input{flex:1;min-width:0;accent-color:#fff}
-.vol button{width:38px;height:38px;border-radius:10px;background:var(--k);font-size:16px;flex:none}
-.vol button.on{background:#fff;color:#111}
+.main[disabled]{opacity:1}
 .err{max-width:420px;margin:60px auto;padding:20px;text-align:center;color:var(--sub);line-height:1.7}
-@media (max-height:620px){.ctl2 .seg,.vol{height:42px}.timer,.tbtn{height:46px}header{padding:6px 14px}}
 </style>
 </head>
 <body>
 <header><span class="dot" id="dot"></span><b>J'PLE 4CUT 리모컨</b><span id="st">연결 중…</span></header>
+<div class="steps" id="steps"><span data-s="home">시작</span><span data-s="pick">프레임</span><span data-s="shoot">촬영</span><span data-s="finish">QR</span></div>
 <main id="m">
-  <div class="pv" id="pvw"><div class="tag"><span id="scr">-</span><b id="cnt"></b></div><div class="pv" id="pv" style="position:absolute;inset:0;border-radius:0"><p class="msg" id="pvMsg">아이패드를 기다리는 중이에요…</p></div></div>
-  <button class="shoot" id="shoot" disabled>📸 촬영 시작</button>
-  <div class="pickbox" id="fcard" style="display:none"><div class="ttl">프레임 골라서 바로 촬영</div><div class="frames" id="frames"></div></div>
-  <div class="ctl">
-    <div class="timer"><button id="cdm" aria-label="줄이기">−</button><b id="cd">5초</b><button id="cdp" aria-label="늘리기">+</button></div>
-    <button class="tbtn" id="flip"><i>🔄</i>카메라</button>
-    <button class="tbtn" id="home"><i>🏠</i>처음으로</button>
-  </div>
-  <button id="qr" style="display:none"></button>
+  <div class="stage" id="stage"><p class="msg">아이패드를 기다리는 중이에요…</p></div>
+  <button class="main" id="mainBtn" disabled>연결 중…</button>
+  <div class="ctl" id="ctl"></div>
 </main>
 <script src="mqtt.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K=(new URLSearchParams(location.hash.slice(1)).get('k')||'').replace(/[^A-Za-z0-9]/g,'');
 const qsB=new URLSearchParams(location.search).get('broker');
 const BROKERS=qsB?qsB.split(','):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const me='r'+Math.random().toString(36).slice(2,9);
-let S=null,lastSt=0,lastPv=0;
+let S=null,lastSt=0,lastPv=0,pvImg='',pvCnt='',TH={},RES=null,mode='',thAsk=0;
 if(!K||!window.mqtt){$('m').innerHTML='<p class="err">'+(!K?'리모컨 코드가 없어요.<br>아이패드 운영자 모드 → 리모컨에서 QR을 다시 찍어 주세요.':'연결 도구를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요.')+'</p>';}
 else{
  const base='jple4cut/v1/'+K;
  const cl=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'jple4cut_rm_'+Math.random().toString(36).slice(2,10),clean:true,reconnectPeriod:3000,connectTimeout:8000,keepalive:30});
-  c.on('connect',()=>{c.subscribe([base+'/state',base+'/prev']);send({t:'hello'});ui()});c.on('close',ui);c.on('error',()=>{});
+  c.on('connect',()=>{c.subscribe([base+'/state',base+'/prev',base+'/thumb',base+'/res']);send({t:'hello'});thAsk=0;ui()});c.on('close',ui);c.on('error',()=>{});
   c.on('message',(tp,pl)=>{let m;try{m=JSON.parse(pl.toString())}catch(e){return}
    if(tp.endsWith('/state')){if(!S||m.t>=S.t){S=m;lastSt=Date.now();render()}}
-   else if(tp.endsWith('/prev')){lastPv=Date.now();const pv=$('pv');let im=pv.querySelector('img');if(!im){pv.innerHTML='<img alt=""><div class="cnt" id="pc"></div><div class="pose" id="pp" style="display:none"></div>';im=pv.querySelector('img')}im.src=m.i;$('pc').textContent=m.c||'';if(S&&S.pose){$('pp').style.display='';$('pp').textContent=S.pose}}});
+   else if(tp.endsWith('/prev')){lastPv=Date.now();pvImg=m.i;pvCnt=m.c||'';if(mode==='shoot')paintShoot()}
+   else if(tp.endsWith('/thumb')){if(m.id&&m.i&&TH[m.id]!==m.i){TH[m.id]=m.i;const im=document.querySelector(`[data-th="${CSS.escape(m.id)}"]`);if(im)im.outerHTML=`<img data-th="${esc(m.id)}" src="${m.i}" alt="">`}}
+   else if(tp.endsWith('/res')){RES=m;if(mode==='finish')paintFinish()}});
   return c});
  function send(o){o.mid=me+Date.now().toString(36)+Math.random().toString(36).slice(2,5);o.from=me;const s=JSON.stringify(o);cl.forEach(c=>{if(c.connected)c.publish(base+'/cmd',s)})}
+ const buzz=()=>{if(navigator.vibrate)navigator.vibrate(25)};
  setInterval(()=>{send({t:'hello'});ui()},3000);
  function online(){return S&&Date.now()-lastSt<12000}
- function ui(){const conn=cl.some(c=>c.connected),ok=online();$('dot').className='dot '+(ok?'ok':conn?'wait':'');$('st').textContent=ok?'아이패드 연결됨':conn?'아이패드를 기다리는 중':'서버에 연결 중…';if(!ok&&lastPv&&Date.now()-lastPv>4000){$('pv').innerHTML='<p class="msg">'+(conn?'아이패드 화면 신호를 기다리는 중이에요.<br>아이패드에서 리모컨이 켜져 있는지 확인해 주세요.':'인터넷 연결을 확인해 주세요.')+'</p>';lastPv=0}}
- const SCR={home:'첫 화면',pick:'프레임 고르는 중',shoot:'촬영 화면',finish:'완성 화면',admin:'운영자 모드',editor:'프레임 편집 중'};
- function render(){if(!S)return;$('scr').textContent=SCR[S.scr]||S.scr;
-  $('cnt').textContent=S.scr==='shoot'?(S.retake!=null?`${S.retake+1}번 다시 찍기`:`${S.n}/${S.total}장`):(S.frame&&S.scr==='finish'?S.frame:'');
-  $('shoot').disabled=!(S.scr==='shoot'&&S.live);$('shoot').textContent=S.busy?(S.paused?'▶ 다시 시작':'⏸ 일시정지'):S.scr==='shoot'?'📸 촬영 시작':'📸 촬영 화면에서 쓸 수 있어요';$('shoot').classList.toggle('pz',!!S.busy);
-  $('cd').textContent=S.cd+'초';['cdm','cdp'].forEach(i=>$(i).disabled=S.busy);
-  $('flip').disabled=!(S.scr==='shoot'&&S.flip&&!S.busy);
-  
-  const showF=['home','pick','finish'].includes(S.scr);$('fcard').style.display=showF?'':'none';$('shoot').style.display=showF?'none':'';
-  const fr=$('frames');const sig=S.frames.map(f=>f.id).join(',')+'|'+(S.scr==='finish'&&S.qr?1:0);if(fr.dataset.sig!==sig){fr.dataset.sig=sig;fr.innerHTML=S.frames.map(f=>`<button data-id="${f.id.replace(/"/g,'')}"></button>`).join('');[...fr.children].forEach((b,i)=>{b.textContent=S.frames[i].name;b.onclick=()=>send({t:'pick',id:S.frames[i].id})});if(S.scr==='finish'&&S.qr){const q=document.createElement('button');q.className='qr';q.textContent='▦ QR 띄우기';q.onclick=()=>send({t:'qr'});fr.prepend(q)}}
-  
-  
-  if(S.scr!=='shoot'&&!lastPv){$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
-  if(S.scr!=='shoot'&&lastPv){lastPv=0;$('pv').innerHTML=`<p class="msg">${SCR[S.scr]||''}<br><small>촬영 화면에서 카메라 미리보기가 보여요</small></p>`}
-  ui()}
- $('shoot').onclick=()=>{send({t:S&&S.busy?'pause':'shoot'});if(navigator.vibrate)navigator.vibrate(30)};
- $('cdm').onclick=()=>send({t:'cdstep',v:-1});$('cdp').onclick=()=>send({t:'cdstep',v:1});
- $('flip').onclick=()=>send({t:'flip'});$('home').onclick=()=>send({t:'home'});$('qr').onclick=()=>send({t:'qr'});
- 
+ function ui(){const conn=cl.some(c=>c.connected),ok=online();$('dot').className='dot '+(ok?'ok':conn?'wait':'');$('st').textContent=ok?'아이패드 연결됨':conn?'아이패드를 기다리는 중':'서버에 연결 중…';if(!ok&&mode!=='wait'){mode='wait';$('stage').innerHTML=`<p class="msg">${conn?'아이패드 신호를 기다리는 중이에요.<br>아이패드에서 리모컨이 켜져 있는지 확인해 주세요.':'인터넷 연결을 확인해 주세요.'}</p>`;$('mainBtn').disabled=true;$('mainBtn').textContent='연결 중…';$('ctl').innerHTML=''}}
+ const STEP={home:'home',pick:'pick',shoot:'shoot',finish:'finish'};
+ function steps(scr){const order=['home','pick','shoot','finish'],k=order.indexOf(scr);document.querySelectorAll('#steps span').forEach((s,i)=>{s.className=i===k?'on':i<k?'done':''})}
+ function setMode(m){if(mode===m)return false;mode=m;return true}
+ function ctl(html){const c=$('ctl');if(c.dataset.h!==html){c.dataset.h=html;c.innerHTML=html;bindCtl()}}
+ function bindCtl(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=()=>{buzz();f()}};
+  on('cdm',()=>send({t:'cdstep',v:-1}));on('cdp',()=>send({t:'cdstep',v:1}));on('flip',()=>send({t:'flip'}));on('home',()=>send({t:'home'}));on('back',()=>send({t:'home'}));on('retake',()=>send({t:'again'}))}
+ function render(){if(!S)return;ui();if(!online())return;const sc=S.scr;steps(sc);if(sc!=='finish')RES=null;
+  if(sc==='home'){if(setMode('home'))$('stage').innerHTML=`<p class="msg"><b>첫 화면</b>아래 버튼을 누르면 프레임 고르기로 넘어가요</p>`;mb('📸 촬영하기',false,()=>send({t:'start'}));ctl('');return}
+  if(sc==='pick'){if(setMode('pick')||$('stage').dataset.sig!==sig())paintPick();mb('',true);$('mainBtn').style.display='none';ctl(`<button class="tbtn" id="back">← 처음으로</button>`);return}
+  if(sc==='shoot'){setMode('shoot');paintShoot();
+   const lbl=S.busy?(S.paused?'▶ 다시 시작':'⏸ 일시정지'):S.retake!=null?`📸 ${S.retake+1}번 다시 찍기`:'📸 촬영 시작';mb(lbl,!S.live,()=>send({t:S.busy?'pause':'shoot'}),S.busy);
+   ctl(`<div class="timer"><button id="cdm" ${S.busy?'disabled':''}>−</button><b>${S.cd}초</b><button id="cdp" ${S.busy?'disabled':''}>+</button></div><button class="tbtn" id="flip" ${S.flip&&!S.busy?'':'disabled'}>🔄 전환</button><button class="tbtn" id="home" ${S.busy?'disabled':''}>🏠</button>`);return}
+  if(sc==='finish'){if(setMode('finish'))paintFinish();else paintFinishSel();
+   const need=S.sel&&S.sel.length<S.need;mb(S.qrOpen?'✕ QR 닫기':need?`사진 ${S.need}장을 골라 주세요`:'▦ QR 띄우기',!S.qr||need&&!S.qrOpen,()=>send({t:S.qrOpen?'qrclose':'qr'}));
+   ctl(`<button class="tbtn" id="retake">↺ 처음부터 다시 찍기</button><button class="tbtn" id="home">🏠 처음으로</button>`);return}
+  if(setMode('other:'+sc))$('stage').innerHTML=`<p class="msg"><b>${{admin:'운영자 모드',editor:'프레임 편집 중'}[sc]||sc}</b>아이패드에서 작업 중이에요</p>`;mb('아이패드에서 작업 중',true);ctl('')}
+ function mb(t,dis,fn,pz){const b=$('mainBtn');b.style.display='';b.textContent=t;b.disabled=!!dis;b.classList.toggle('pz',!!pz);b.onclick=fn?()=>{buzz();fn()}:null}
+ function sig(){return (S.frames||[]).map(f=>f.id).join(',')}
+ function paintPick(){const st=$('stage');st.dataset.sig=sig();const L=S.frames||[];
+  st.innerHTML=`<div class="tag">프레임을 누르면 바로 촬영이 시작돼요</div><div class="grid" style="padding-top:40px">${L.map(f=>`<button data-id="${esc(f.id)}"><div class="th">${TH[f.id]?`<img data-th="${esc(f.id)}" src="${TH[f.id]}" alt="">`:`<i data-th="${esc(f.id)}"></i>`}</div><span>${esc(f.name)}</span></button>`).join('')}</div>`;
+  st.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{buzz();send({t:'pick',id:b.dataset.id})});
+  const miss=L.filter(f=>!TH[f.id]).map(f=>f.id);if(miss.length&&Date.now()-thAsk>4000){thAsk=Date.now();send({t:'thumbs',ids:miss})}}
+ function paintShoot(){const st=$('stage');if(!st.querySelector('.sv')){st.innerHTML=`<div class="tag sv" id="stag"></div><img id="pvi" alt=""><div class="cnt" id="pc"></div><div class="pose" id="pp" style="display:none"></div><div class="pz-ov" id="pzo" style="display:none">일시정지</div><p class="msg" id="pvm">카메라 화면을 받는 중…</p>`}
+  if(pvImg&&Date.now()-lastPv<5000){$('pvi').src=pvImg;$('pvi').style.display='';$('pvm').style.display='none'}else{$('pvi').style.display='none';$('pvm').style.display=''}
+  $('pc').textContent=S&&S.paused?'':pvCnt;$('pzo').style.display=S&&S.paused?'':'none';
+  if(S){$('stag').textContent=S.retake!=null?`${S.retake+1}번 다시 찍기`:`${S.frame||''} · ${S.n}/${S.total}장`;$('pp').style.display=S.pose?'':'none';$('pp').textContent=S.pose||''}}
+ function paintFinish(){const st=$('stage');if(!RES){st.innerHTML=`<p class="msg"><b>완성!</b>사진을 불러오는 중…</p>`;return}
+  st.innerHTML=`<div class="res"><div class="ri"><img id="rimg" src="${RES.r}" alt=""></div><div class="hint">사진을 눌러 고르거나 빼요</div><div class="ps" id="ps">${(RES.p||[]).map((u,i)=>`<button data-i="${i}" style="background-image:url(${u})"></button>`).join('')}</div></div>`;
+  st.querySelectorAll('#ps button').forEach(b=>b.onclick=()=>{buzz();send({t:'sel',i:+b.dataset.i})});paintFinishSel()}
+ function paintFinishSel(){if(!S||!S.sel)return;document.querySelectorAll('#ps button').forEach(b=>{const k=S.sel.indexOf(+b.dataset.i);b.classList.toggle('on',k>=0);b.innerHTML=k>=0?`<i>${k+1}</i>`:''})}
  ui();
 }
 }
