@@ -41,3 +41,4 @@ My Giant Bunny Friend, Wakka Wakka, Going Bananas — Bryan Teoh
 Llama in Pajama, Fancy Family, Silly Boy — Rafael Krux
 Cumbish — Kevin MacLeod
 (이전 버전의 다른 곡들은 v2.0에서 빠졌어요)
+프레임 동기화 — Supabase (무료 요금제)
